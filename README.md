@@ -1,54 +1,46 @@
-# Factory
+# Fabien Gautreault: home page
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 11.2.12.
+The front door to my sites: a search bar and one button per site. It sits at the root of my GitHub Pages, so that people and search engines can find the sites published from my other repositories.
 
-## Development server
+Site: https://fgautreault.github.io/
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+## Sites
 
-## Code scaffolding
+- [Interactive CV](https://fgautreault.github.io/interactive-resume-template/) ([code](https://github.com/FGAUTREAULT/interactive-resume-template))
+- [Interactive Bookshelf](https://fgautreault.github.io/interactive-book-shelve/), my continuous-learning progress ([code](https://github.com/FGAUTREAULT/interactive-book-shelve))
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Reading lists
 
-## Build
+The articles I keep, sorted by subject, on [my Medium profile](https://medium.com/@fabien.gautreault):
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
+<!-- TODO: for each list, replace the name, the link and the description. -->
 
-## Running unit tests
+1. [Reading list 1](https://medium.com/@fabien.gautreault/lists): description
+2. [Reading list 2](https://medium.com/@fabien.gautreault/lists): description
+3. [Reading list 3](https://medium.com/@fabien.gautreault/lists): description
+4. [Reading list 4](https://medium.com/@fabien.gautreault/lists): description
+5. [Reading list 5](https://medium.com/@fabien.gautreault/lists): description
+6. [Reading list 6](https://medium.com/@fabien.gautreault/lists): description
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## How the search works
 
-## Running end-to-end tests
+- Typing filters the buttons.
+- Enter opens the first match.
+- With no match, or nothing typed, Enter opens a Google search instead.
 
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
+The greyed-out icons in the bar do nothing yet.
 
-## Further help
+## Add a site
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+1. Add its title, address and icon to `src/data/sites.ts`: that creates the button.
+2. Add its link to the `<noscript>` list in `index.html`, for crawlers that don't run JavaScript.
+3. If it's on `fgautreault.github.io`, add its address to `public/sitemap.xml`.
 
-## Running dev proxy
+## Run locally
 
-To avoid CORS run <kbd>npm run start:proxy</kbd> with proxy.conf to redirect you to localhost:8080 where your WS API is deployed.
+```
+npm install
+npm run dev
+```
 
-## Running build prod
-
-To test prod build run <kbd>npm run test:prod</kbd> that will build your dist folder and run an http-server.
-
-If you don't have http-server installed run <kbd>npm i http-server -g</kbd>.
-
-Beware for simplification application will search complete <kbd>API_URL</kbd> from the localstorage for example<kbd>http://localhost:8080</kbd>, to contact the web services.
-
-## Running with docker
-
-Very easy with docker, Dockerfile contains everything to build and deploy against an nginx.
-
-<pre>
-docker build . -t interview/factory-frontend:latest
-docker run --name frontend -d -p 4200:80 interview/factory-frontend:latest
-</pre>
-
-Run <kbd>docker ps</kbd> and you should see your frontend container running.
-
-Open your browser and launch your app on <kbd>http://localhost:4200</kbd> as we redirected the ports to 4200.
-
-Beware for simplification application will search complete <kbd>API_URL</kbd> from the localstorage for example<kbd>http://localhost:8080</kbd>, to contact the web services.
+Every push to `master` deploys the site with GitHub Pages (`.github/workflows/deploy.yml`). In the repository settings, **Pages → Source** must be set to **GitHub Actions**.

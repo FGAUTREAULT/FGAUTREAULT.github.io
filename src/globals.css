@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* Navy and gold: the dark "navy" preset of the interactive CV. */
+@theme {
+  --color-bg: #0b1220;
+  --color-card: #111a2b;
+  --color-ink: #e6ecf2;
+  --color-muted: #9fb0c4;
+  --color-gold: #d9b873;
+  --font-display: 'Montserrat', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at 15% 0%, rgb(217 184 115 / 0.1) 0, transparent 40%) fixed var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
