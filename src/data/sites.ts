@@ -24,7 +24,7 @@ export const sites: Site[] = [
     ],
   },
   {
-    title: 'Interactive Bookshelf',
+    title: 'Bookshelf',
     url: 'https://fgautreault.github.io/interactive-book-shelve/',
     icon: 'https://fgautreault.github.io/interactive-book-shelve/favicon.svg',
     keywords: [
