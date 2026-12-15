@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type FormEvent, type MouseEvent } from 'react'
 import { sites } from './data/sites'
 
 /** Shapes of the bar's icons, on a 24x24 grid. */
@@ -26,19 +26,44 @@ function Icon({ name }: { name: keyof typeof ICONS }) {
   )
 }
 
+// How long a pressed button animates before its site opens (ms): the press-bounce and ring-eject animations
+// in globals.css. Browsers still treat the opening as the visitor's click, so it isn't blocked as a
+// pop-up, as long as this stays well under a second.
+const PRESS_MS = 450
+
 // The bar's icons are a facade for now: greyed out, not clickable, hidden from screen readers.
 const FACADE = 'pointer-events-none flex select-none items-center text-muted/40'
 
 export default function App() {
   const [query, setQuery] = useState('')
+  // The button being pressed: it shows pressed for PRESS_MS, then its site opens.
+  const [pressed, setPressed] = useState<string | null>(null)
   const text = query.trim()
   const matches = sites.filter((s) => s.title.toLowerCase().includes(text.toLowerCase()))
+  // The only button left by the search: the gold ring locks onto it.
+  const single = text && matches.length === 1 ? matches[0] : null
 
-  // Enter opens the first matching site; with nothing typed or no match, it's a Google search.
+  const press = (url: string) => {
+    if (pressed) return
+    setPressed(url)
+    window.setTimeout(() => {
+      window.open(url, '_blank', 'noopener')
+      setPressed(null)
+    }, PRESS_MS)
+  }
+
+  // A plain click presses the button. Middle, Ctrl or Shift clicks keep the browser's own behaviour.
+  const onButtonClick = (e: MouseEvent, url: string) => {
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
+    e.preventDefault()
+    press(url)
+  }
+
+  // Enter presses the first matching button; with nothing typed or no match, it's a Google search.
   const search = (e: FormEvent) => {
     e.preventDefault()
-    const url = text && matches.length ? matches[0].url : `https://www.google.com/search?q=${encodeURIComponent(text)}`
-    window.open(url, '_blank', 'noopener')
+    if (text && matches.length) press(matches[0].url)
+    else window.open(`https://www.google.com/search?q=${encodeURIComponent(text)}`, '_blank', 'noopener')
   }
 
   return (
@@ -53,8 +78,9 @@ export default function App() {
         />
         <div>
           <h1 className="font-display leading-none font-bold">Fabien</h1>
-          {/* At 0.2em, the mantra in Inter italic is exactly as wide as "Fabien" in Montserrat bold. */}
-          <p className="mt-[0.4em] text-right text-[0.2em] leading-none whitespace-nowrap text-gold italic">
+          {/* At 0.18em, the mantra in Inter italic is as wide as "Fabien" in Montserrat bold once its letters are
+              spaced by 0.054em. The negative margin cancels the spacing after the last letter. */}
+          <p className="mt-[0.15em] -mr-[0.054em] text-right text-[0.18em] leading-none tracking-[0.054em] whitespace-nowrap text-gold italic">
             Learn, Share, Evolve, and do it again!
           </p>
         </div>
@@ -98,9 +124,19 @@ export default function App() {
               rel="noopener"
               aria-disabled={off || undefined}
               tabIndex={off ? -1 : undefined}
-              onClick={off ? (e) => e.preventDefault() : undefined}
-              className={`flex h-11 items-center gap-2.5 rounded-full bg-card px-5 text-sm font-medium ring-1 ring-white/10 transition focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none ${off ? 'pointer-events-none opacity-35 grayscale' : 'hover:bg-gold/15 hover:ring-gold/60'}`}
+              onClick={(e) => (off ? e.preventDefault() : onButtonClick(e, s.url))}
+              className={`relative flex h-11 items-center gap-2.5 rounded-full px-5 text-sm font-medium transition duration-150 focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none ${
+                pressed === s.url
+                  ? 'press-bounce bg-gold/25 ring-1 ring-gold/60'
+                  : `bg-card ring-1 ring-white/10 ${off ? 'pointer-events-none opacity-35 grayscale' : 'hover:bg-gold/15 hover:ring-gold/60'}`
+              }`}
             >
+              {(pressed === s.url || single === s) && (
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute -inset-1.5 rounded-full border-2 border-gold ${pressed === s.url ? 'ring-eject' : 'ring-lock'}`}
+                />
+              )}
               <img src={s.icon} alt="" className="h-5 w-5" />
               {s.title}
             </a>
