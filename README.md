@@ -26,11 +26,11 @@ The articles I keep, sorted by subject, on [my Medium profile](https://medium.co
 ## How the search works
 
 - Typing selects the matching buttons: a gold ring locks onto each. A typed word matches a button when it starts a word of the button's title or related words (`keywords` in `src/data/sites.ts`, English and French). The buttons matching the most typed words are selected, so a question like "What is Fabien's current role?" works: filler words and the name are ignored (`FILLER` in `src/lib/match.ts`). Capitals and accents don't count, and words of 5 letters or more may have one typo.
-- When nothing matches, the last button, Google Search, is selected instead, after a longer pause in typing. It searches Google for the query followed by " - Fabien Gautreault".
+- A line under the bar always says what Enter opens, with its logo: the first selected button, in gold. When nothing matches, Google is selected instead, after a longer pause in typing. It searches Google for the query followed by " - Fabien Gautreault". Google has no button of its own.
 - Every button stays clickable, selected or not.
 - Enter opens the first selected button. With nothing typed, it searches Google for "Fabien Gautreault".
 
-The greyed-out icons in the bar do nothing yet.
+The AI Mode button in the bar searches like Enter. The other greyed-out icons do nothing yet. Button icons are black and white, except the one Enter opens and the one under the mouse.
 
 ## Add a site
 

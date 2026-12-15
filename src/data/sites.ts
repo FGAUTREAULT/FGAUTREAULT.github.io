@@ -1,8 +1,8 @@
 export interface Site {
   title: string
   url: string
-  /** Logo shown before the title, for brands (Medium, LinkedIn). */
-  icon?: string
+  /** Logo shown before the title, and in the "Enter opens" line when the search selects it. */
+  icon: string
   /** Related words the search also finds the button by (English and French). Not shown on the page. A topic
    *  covered by several sites goes in each of their lists, so the search selects them all. */
   keywords: string[]
@@ -13,6 +13,7 @@ export const sites: Site[] = [
   {
     title: 'Interactive CV',
     url: 'https://fgautreault.github.io/interactive-resume-template/',
+    icon: 'https://fgautreault.github.io/interactive-resume-template/favicon.png',
     keywords: [
       'cv', 'resume', 'résumé', 'curriculum', 'experience', 'expérience', 'parcours', 'job', 'hire', 'recruit',
       'recrutement', 'skills', 'compétences', 'profile', 'profil', 'pdf', 'product owner', 'pspo', 'scrum',
@@ -25,6 +26,7 @@ export const sites: Site[] = [
   {
     title: 'Interactive Bookshelf',
     url: 'https://fgautreault.github.io/interactive-book-shelve/',
+    icon: 'https://fgautreault.github.io/interactive-book-shelve/favicon.svg',
     keywords: [
       'books', 'livres', 'library', 'bibliothèque', 'reading', 'lecture', 'learning', 'apprentissage', 'study',
       'training', 'formation', 'courses', 'mastery', 'progress', 'certification', 'pspo', 'scrum', 'agile',

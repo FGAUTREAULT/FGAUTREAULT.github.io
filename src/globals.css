@@ -59,10 +59,21 @@ body {
 .press-bounce {
   animation: press-bounce 420ms cubic-bezier(0.3, 0.7, 0.4, 1);
 }
+/* The "Enter opens" line under the bar: the new target slides in when it changes. */
+@keyframes target-in {
+  from {
+    transform: translateY(-0.4em);
+    opacity: 0;
+  }
+}
+.target-in {
+  animation: target-in 220ms ease-out;
+}
 @media (prefers-reduced-motion: reduce) {
   .ring-lock,
   .ring-eject,
-  .press-bounce {
+  .press-bounce,
+  .target-in {
     animation: none;
   }
 }

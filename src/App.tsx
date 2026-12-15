@@ -10,13 +10,14 @@ const ICONS = {
     'M4 9V7a2 2 0 0 1 2-2h2l1.5-2h5L16 5h2a2 2 0 0 1 2 2v2M4 15v3a2 2 0 0 0 2 2h7M18.5 18.5h.01M12 9.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
   spark: 'M12.5 5.5a5.5 5.5 0 1 0 2.5 8M14.5 14.5L20 20M18 3c.4 2.4 1.1 3.1 3.5 3.5-2.4.4-3.1 1.1-3.5 3.5-.4-2.4-1.1-3.1-3.5-3.5 2.4-.4 3.1-1.1 3.5-3.5z',
   close: 'M6 6l12 12M18 6 6 18',
+  enter: 'M20 4v7a4 4 0 0 1-4 4H4M9 10l-5 5 5 5',
 }
 
-function Icon({ name }: { name: keyof typeof ICONS }) {
+function Icon({ name, className = 'h-5 w-5' }: { name: keyof typeof ICONS; className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="h-5 w-5 shrink-0"
+      className={`${className} shrink-0`}
       fill="none"
       stroke="currentColor"
       strokeWidth="2"
@@ -41,7 +42,7 @@ const GOOGLE_RING_DELAY_MS = 1200
 // Added to every Google search, to point the results at Fabien.
 const GOOGLE_SUFFIX = ' - Fabien Gautreault'
 
-// The bar's icons are a facade for now: greyed out, not clickable, hidden from screen readers.
+// The bar's other icons are a facade for now: greyed out, not clickable, hidden from screen readers.
 const FACADE = 'pointer-events-none flex select-none items-center text-muted/40'
 
 export default function App() {
@@ -49,13 +50,13 @@ export default function App() {
   // The button being pressed (its title): it shows pressed for PRESS_MS, then its site opens.
   const [pressed, setPressed] = useState<string | null>(null)
   const text = query.trim()
-  // Last button: a Google search for what's typed (plus GOOGLE_SUFFIX), or for Fabien when nothing is.
+  // What Enter opens when no site matches (no button of its own): a Google search for what's typed (plus
+  // GOOGLE_SUFFIX), or for Fabien when nothing is.
   const google = {
-    title: 'Google Search',
+    title: 'Google',
     url: `https://www.google.com/search?q=${encodeURIComponent(text ? text + GOOGLE_SUFFIX : 'Fabien Gautreault')}`,
     icon: '/icons/google.svg',
   }
-  const buttons = [...sites, google]
   // What a query selects (a gold ring locks onto each): the sites it matches, or Google when it matches none.
   const select = (q: string) => {
     if (!q) return []
@@ -91,6 +92,11 @@ export default function App() {
     if (!text) setRinged([])
     else if (nextKey) setRinged(nextKey.split('|'))
   }, [text, nextKey])
+
+  // The line under the bar always says what Enter opens: the button being pressed, else the first selected
+  // site, else Google. It follows the rings, so it changes only once typing pauses.
+  const target = [...sites, google].find((b) => b.title === (pressed ?? ringed[0])) ?? google
+  const targetLabel = target === google && !text ? 'Google: Fabien Gautreault' : target.title
 
   const press = (button: { title: string; url: string }) => {
     if (pressed) return
@@ -175,24 +181,45 @@ export default function App() {
           <span className={`${FACADE} gap-2.5 sm:gap-4`} aria-hidden="true">
             <Icon name="mic" />
             <Icon name="camera" />
-            <span className="flex h-10 items-center gap-2 rounded-full bg-white/5 px-2.5 text-sm sm:px-3 whitespace-nowrap">
-              <Icon name="spark" />
-              <span className="hidden sm:inline">AI Mode</span>
-            </span>
           </span>
+          {/* The one working icon: it searches like Enter, so with nothing typed it searches Google for Fabien. */}
+          <button
+            type="submit"
+            aria-label={`Search: ${targetLabel}`}
+            className="flex h-10 shrink-0 items-center gap-2 rounded-full bg-white/5 px-2.5 text-sm whitespace-nowrap text-ink ring-1 ring-gold/40 transition-colors hover:bg-gold/15 hover:ring-gold/70 focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none sm:px-3"
+          >
+            <span className="text-gold">
+              <Icon name="spark" />
+            </span>
+            <span className="hidden sm:inline">AI Mode</span>
+          </button>
         </div>
+        {/* Not a button: it only announces what Enter will open. Gold once the search has selected it. */}
+        <p aria-live="polite" className="mt-1.5 mr-5 flex justify-end text-[11px] text-muted">
+          <span
+            key={`${targetLabel}|${pressed === target.title}`}
+            className={`flex items-center gap-1 ${pressed === target.title ? 'press-bounce' : 'target-in'}`}
+          >
+            <span className="text-gold" aria-hidden="true">
+              <Icon name="enter" className="h-3 w-3" />
+            </span>
+            Enter opens
+            <img src={target.icon} alt="" className="h-3.5 w-3.5" />
+            <span className={ringed.length || pressed ? 'text-gold' : 'text-ink'}>{targetLabel}</span>
+          </span>
+        </p>
       </form>
 
       {/* Every button stays usable while searching; the selected ones get a gold ring. */}
       <nav aria-label="Sites" className="mt-8 flex flex-wrap justify-center gap-4">
-        {buttons.map((b) => (
+        {sites.map((b) => (
           <a
             key={b.title}
             href={b.url}
             target="_blank"
             rel="noopener"
             onClick={(e) => onButtonClick(e, b)}
-            className={`relative flex h-11 items-center gap-2.5 rounded-full px-5 text-sm font-medium transition duration-150 focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none ${
+            className={`group relative flex h-11 items-center gap-2.5 rounded-full px-5 text-sm font-medium transition duration-150 focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none ${
               pressed === b.title
                 ? 'press-bounce bg-gold/25 ring-1 ring-gold/60'
                 : 'bg-card ring-1 ring-white/10 hover:bg-gold/15 hover:ring-gold/60'
@@ -204,7 +231,13 @@ export default function App() {
                 className={`pointer-events-none absolute -inset-1.5 rounded-full border-2 border-gold ${pressed === b.title ? 'ring-eject' : 'ring-lock'}`}
               />
             )}
-            {b.icon && <img src={b.icon} alt="" className="h-5 w-5" />}
+            {/* In colour on the site Enter opens, and on the one under the mouse or keyboard focus, since a click
+                opens it whatever the search. The others stay black and white. */}
+            <img
+              src={b.icon}
+              alt=""
+              className={`h-5 w-5 transition duration-200 ${target.title === b.title ? '' : 'opacity-80 grayscale group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0'}`}
+            />
             {b.title}
           </a>
         ))}
