@@ -43,18 +43,25 @@ export default function App() {
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-2xl flex-col items-center px-4 pt-[24vh] pb-12">
-      {/* The photo, gold ring included, is as tall as the F: Montserrat's capitals are 0.7em high. */}
-      <h1 className="flex items-baseline gap-[0.12em] font-display text-[clamp(3.5rem,18vw,7rem)] leading-none font-bold">
+      {/* Sized in em of the heading, so everything scales with the screen together. The photo, gold ring
+          included, is as tall as the F: Montserrat's capitals are 0.7em high. */}
+      <header className="flex items-baseline gap-[0.12em] text-[clamp(3.5rem,18vw,7rem)]">
         <img
           src="/images/fabien-gautreault.jpg"
           alt=""
           className="h-[0.7em] w-[0.7em] rounded-full border-[0.025em] border-gold/80 object-cover p-[0.025em]"
         />
-        Fabien
-      </h1>
+        <div>
+          <h1 className="font-display leading-none font-bold">Fabien</h1>
+          {/* At 0.2em, the mantra in Inter italic is exactly as wide as "Fabien" in Montserrat bold. */}
+          <p className="mt-[0.4em] text-right text-[0.2em] leading-none whitespace-nowrap text-gold italic">
+            Learn, Share, Evolve, and do it again!
+          </p>
+        </div>
+      </header>
 
       <form onSubmit={search} role="search" className="mt-10 w-full">
-        <div className="flex h-14 items-center gap-3 rounded-full bg-card pr-2 pl-5 ring-1 ring-white/15 transition-shadow focus-within:ring-2 focus-within:ring-gold/70">
+        <div className="flex h-14 items-center gap-2 rounded-full bg-card pr-1.5 pl-4 sm:gap-3 sm:pr-2 sm:pl-5 ring-1 ring-white/15 transition-shadow focus-within:ring-2 focus-within:ring-gold/70">
           <span className={FACADE} aria-hidden="true">
             <Icon name="plus" />
           </span>
@@ -62,15 +69,16 @@ export default function App() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            placeholder="What's on your mind?"
             aria-label="Search Fabien's sites"
             autoComplete="off"
             enterKeyHint="search"
-            className="h-full min-w-0 flex-1 bg-transparent text-base outline-none"
+            className="h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted/70"
           />
-          <span className={`${FACADE} gap-4`} aria-hidden="true">
+          <span className={`${FACADE} gap-2.5 sm:gap-4`} aria-hidden="true">
             <Icon name="mic" />
             <Icon name="camera" />
-            <span className="flex h-10 items-center gap-2 rounded-full bg-white/5 px-3 text-sm whitespace-nowrap">
+            <span className="flex h-10 items-center gap-2 rounded-full bg-white/5 px-2.5 text-sm sm:px-3 whitespace-nowrap">
               <Icon name="spark" />
               <span className="hidden sm:inline">AI Mode</span>
             </span>
@@ -78,19 +86,26 @@ export default function App() {
         </div>
       </form>
 
+      {/* Buttons that don't match stay in place, disabled. They keep their address, so crawlers still follow them. */}
       <nav aria-label="Sites" className="mt-8 flex flex-wrap justify-center gap-3">
-        {matches.map((s) => (
-          <a
-            key={s.url}
-            href={s.url}
-            target="_blank"
-            rel="noopener"
-            className="flex h-11 items-center gap-2.5 rounded-full bg-card px-5 text-sm font-medium ring-1 ring-white/10 transition-colors hover:bg-gold/15 hover:ring-gold/60 focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none"
-          >
-            <img src={s.icon} alt="" className="h-5 w-5" />
-            {s.title}
-          </a>
-        ))}
+        {sites.map((s) => {
+          const off = !matches.includes(s)
+          return (
+            <a
+              key={s.url}
+              href={s.url}
+              target="_blank"
+              rel="noopener"
+              aria-disabled={off || undefined}
+              tabIndex={off ? -1 : undefined}
+              onClick={off ? (e) => e.preventDefault() : undefined}
+              className={`flex h-11 items-center gap-2.5 rounded-full bg-card px-5 text-sm font-medium ring-1 ring-white/10 transition focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none ${off ? 'pointer-events-none opacity-35 grayscale' : 'hover:bg-gold/15 hover:ring-gold/60'}`}
+            >
+              <img src={s.icon} alt="" className="h-5 w-5" />
+              {s.title}
+            </a>
+          )
+        })}
       </nav>
     </main>
   )
