@@ -20,7 +20,9 @@ export const sites: Site[] = [
       'agile', 'ux', 'ai', 'ia', 'geneva', 'genève', 'role', 'position', 'poste', 'company', 'employer', 'entreprise',
       'rocket', 'work', 'travail', 'history', 'tenure', 'employment', 'emploi', 'certification', 'recognition',
       'award', 'github', 'education', 'university', 'université', 'degree', 'diplôme', 'master', 'school', 'école',
-      'languages', 'langues', 'english', 'french', 'italian', 'chinese',
+      'languages', 'langues', 'english', 'french', 'italian', 'anglais', 'francais', 'italien', 'bilingue', 
+      'machine learning', 'agentic', 'agentique', 'continuous', 'delivery', 'livraison', 'continue', 'cicd', 'prototyping',
+      'prototypage', 'productivity', 'productivité',
     ],
   },
   {
@@ -30,7 +32,7 @@ export const sites: Site[] = [
     keywords: [
       'books', 'livres', 'library', 'bibliothèque', 'reading', 'lecture', 'learning', 'apprentissage', 'study',
       'training', 'formation', 'courses', 'mastery', 'progress', 'certification', 'pspo', 'scrum', 'agile',
-      'product owner',
+      'product owner', 'knowledge', 'connaissance',
     ],
   },
   {
