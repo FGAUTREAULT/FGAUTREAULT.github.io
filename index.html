@@ -12,7 +12,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Fabien Gautreault" />
     <meta property="og:url" content="https://fgautreault.github.io/" />
-    <meta property="og:title" content="Fabien Gautreault · Technical Product Owner" />
+    <meta property="og:title" content="Fabien Gautreault · Technical AI Product Owner" />
     <meta property="og:description" content="Learn, Share, Evolve, and do it again! My interactive CV, interactive bookshelf and reading lists, in one search bar." />
     <meta property="og:image" content="https://fgautreault.github.io/og-image.png" />
     <meta property="og:image:type" content="image/png" />
@@ -22,10 +22,59 @@
     <meta property="og:locale" content="en_US" />
     <meta name="author" content="Fabien Gautreault" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Fabien Gautreault · Technical Product Owner" />
+    <meta name="twitter:title" content="Fabien Gautreault · Technical AI Product Owner" />
     <meta name="twitter:description" content="Learn, Share, Evolve, and do it again! My interactive CV, interactive bookshelf and reading lists, in one search bar." />
     <meta name="twitter:image" content="https://fgautreault.github.io/og-image.png" />
     <meta name="twitter:image:alt" content="Fabien Gautreault's home page: his photo, the mantra &quot;Learn, Share, Evolve, and do it again!&quot; and a search bar that opens https://fgautreault.github.io" />
+    <!-- Structured data for search engines and AI assistants: who Fabien is, his profiles and his sites. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ProfilePage",
+            "@id": "https://fgautreault.github.io/#page",
+            "url": "https://fgautreault.github.io/",
+            "name": "Fabien Gautreault – Portfolio, Interactive CV & Reading Lists",
+            "description": "Fabien Gautreault's home page: interactive CV, interactive bookshelf and reading lists, in one search bar.",
+            "inLanguage": "en",
+            "isPartOf": { "@id": "https://fgautreault.github.io/#website" },
+            "mainEntity": { "@id": "https://fgautreault.github.io/#person" },
+            "primaryImageOfPage": "https://fgautreault.github.io/og-image.png",
+            "relatedLink": [
+              "https://fgautreault.github.io/interactive-resume-template/",
+              "https://fgautreault.github.io/interactive-book-shelve/",
+              "https://medium.com/@fabien.gautreault/lists"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://fgautreault.github.io/#website",
+            "url": "https://fgautreault.github.io/",
+            "name": "Fabien Gautreault",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://fgautreault.github.io/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://fgautreault.github.io/#person",
+            "name": "Fabien Gautreault",
+            "givenName": "Fabien",
+            "familyName": "Gautreault",
+            "url": "https://fgautreault.github.io/",
+            "image": "https://fgautreault.github.io/images/fabien-gautreault.jpg",
+            "jobTitle": "Technical AI Product Owner",
+            "description": "Technical AI Product Owner and lifelong User Defender, bridging deep technical concepts with human empathy. Learn, Share, Evolve, and do it again!",
+            "knowsAbout": ["Product Strategy and Vision", "Scrum", "Agentic and Predictive AI", "UX-Driven Observability", "Human-in-the-Loop Design", "PSPO II", "AI Productivity", "Rapid Prototyping", ],
+            "sameAs": [
+              "https://www.linkedin.com/in/fabiengautreault",
+              "https://medium.com/@fabien.gautreault",
+              "https://github.com/FGAUTREAULT"
+            ]
+          }
+        ]
+      }
+    </script>
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,7 +82,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@700&display=swap"
       rel="stylesheet"
     />
-    <title>Fabien Gautreault – Portfolio, Interactive CV & Reading Lists</title>
+    <title>Fabien Gautreault – Portfolio, Interactive CV & Reading List</title>
   </head>
   <body>
     <div id="root"></div>
