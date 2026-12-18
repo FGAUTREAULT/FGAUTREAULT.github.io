@@ -36,6 +36,15 @@ export const sites: Site[] = [
     ],
   },
   {
+    title: 'Roadmap',
+    url: 'https://roadmap.sh/u/fgautreault',
+    icon: '/icons/roadmap.svg',
+    keywords: [
+      'roadmap.sh', 'learning', 'apprentissage', 'path', 'parcours', 'progress', 'progression', 'skills',
+      'compétences', 'study', 'training', 'formation', 'courses', 'topics', 'goals', 'objectifs', 'system', 'design',
+    ],
+  },
+  {
     title: 'Reading Lists',
     url: 'https://medium.com/@fabien.gautreault/lists',
     icon: '/icons/medium.svg',

@@ -8,6 +8,7 @@ Site: https://fgautreault.github.io/
 
 - [Interactive CV](https://fgautreault.github.io/interactive-resume-template/) ([code](https://github.com/FGAUTREAULT/interactive-resume-template))
 - [Interactive Bookshelf](https://fgautreault.github.io/interactive-book-shelve/), my continuous-learning progress ([code](https://github.com/FGAUTREAULT/interactive-book-shelve))
+- [Roadmap](https://roadmap.sh/u/fgautreault), my learning progress on roadmap.sh
 - [LinkedIn](https://www.linkedin.com/in/fabiengautreault)
 
 ## Reading lists
